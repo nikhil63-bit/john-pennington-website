@@ -1,0 +1,172 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/home.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home1.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/press-kit.html",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/schedule.html",
+      "destination": "/#live",
+      "permanent": true
+    },
+    {
+      "source": "/prior-years.html",
+      "destination": "/#live",
+      "permanent": true
+    },
+    {
+      "source": "/discography.html",
+      "destination": "/#records",
+      "permanent": true
+    },
+    {
+      "source": "/recordings.html",
+      "destination": "/#records",
+      "permanent": true
+    },
+    {
+      "source": "/collaborations.html",
+      "destination": "/#people",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/#book",
+      "permanent": true
+    },
+    {
+      "source": "/video.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/cyprian-consiglio.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/allen-mathews.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/chamber--choral.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/augustana-percussion.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/durango-music-in-the-mountains.html",
+      "destination": "/#watch",
+      "permanent": true
+    },
+    {
+      "source": "/uploads/1/0/7/5/107589487/2020_performance_schedule.docx",
+      "destination": "/schedules/2020.docx",
+      "permanent": true
+    },
+    {
+      "source": "/uploads/1/0/7/5/107589487/2019_performances_schedule.pdf",
+      "destination": "/schedules/2019.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/uploads/1/0/7/5/107589487/2018_performance_schedule.pdf",
+      "destination": "/schedules/2018.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/uploads/1/0/7/5/107589487/2017_performance_schedule.pdf",
+      "destination": "/schedules/2017.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/uploads/1/2/3/5/12355673/john_pennington-schedule_2016.pdf",
+      "destination": "/#live",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/1/2/3/5/12355673/john_pennington-schedule_2014.pdf",
+      "destination": "/#live",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/1/2/3/5/12355673/john_pennington-schedule_2013.pdf",
+      "destination": "/#live",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/1/2/3/5/12355673/john_pennington-schedule_2012.pdf",
+      "destination": "/#live",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(img|media|schedules)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

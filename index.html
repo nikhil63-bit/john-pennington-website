@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>John Pennington | Percussionist and composer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="John Pennington is a percussionist and composer. Hear his recordings, watch performances, and book him for concerts, workshops, clinics and recording.">
+<link rel="canonical" href="https://www.johncharlespennington.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="John Pennington | Percussionist and composer">
+<meta property="og:description" content="Hear his recordings, watch performances, and book him for concerts, workshops, clinics and recording.">
+<meta property="og:url" content="https://www.johncharlespennington.com/">
+<meta property="og:image" content="https://www.johncharlespennington.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"John Pennington","alternateName":"John Charles Pennington","jobTitle":"Percussionist and composer","url":"https://www.johncharlespennington.com/","alumniOf":["Arizona State University","University of Michigan","University of Arizona"],"sameAs":["https://open.spotify.com/artist/6C5V2RjvJ8rhp2H5W1r0fx"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#listen">Skip to the music</a>
+
+<header class="top">
+  <a class="brand" href="#home">John Pennington</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#listen">Listen</a><a href="#rhythm">Play</a><a href="#works">Works</a><a href="#records">Records</a><a href="#watch">Watch</a><a href="#people">Collaborators</a><a href="#live">Live</a><a href="#about">About</a><a class="cta" href="#book">Book John</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="words">
+    <h1>John Pennington</h1>
+    <p class="lead">Percussionist and composer. More than thirty recordings, stages on four continents, and rhythm drawn from Africa, the Middle East, India, Indonesia and Cuba.</p>
+    <p class="acts"><a class="btn" href="https://open.spotify.com/artist/6C5V2RjvJ8rhp2H5W1r0fx" target="_blank" rel="noopener">Listen on Spotify</a><a class="btn line" href="#book">Book John</a></p>
+  </div>
+  <div class="figure">
+    <img src="img/john-hero.webp" width="998" height="1600" alt="John Pennington smiling, leaning on a large ringed frame drum behind a marimba" fetchpriority="high">
+    <button id="drum" aria-label="Play John’s frame drum solo"></button>
+    <span class="hint" id="hint" aria-hidden="true">Play drum solo</span>
+  </div>
+</section>
+
+<section class="release" id="release">
+  <div class="wrap">
+    <div>
+      <h2>Come, Hidden Wisdom</h2>
+      <p class="by">Cyprian Consiglio, John Pennington and Animas Ensemble, 2026</p>
+      <p>Music for Christmastide in 14 tracks, from “O Come O Come Emmanuel” and “In the Bleak Midwinter” to “Stelutis Alpinis” and the title piece.</p>
+      <p class="acts"><a class="btn" href="https://open.spotify.com/album/6Lp3zlN4SxnXNqXpAlNhnA" target="_blank" rel="noopener">Listen on Spotify</a><a class="btn line" href="#records">See all records</a></p>
+    </div>
+    <img src="img/come-hidden-wisdom.jpg" width="600" height="600" alt="Come, Hidden Wisdom album cover: a dark shoreline above still blue water" loading="lazy">
+  </div>
+</section>
+
+<section class="listen band" id="listen">
+  <div class="wrap two">
+    <img class="cover" src="img/awakening.jpg" width="200" height="200" alt="Awakening album cover">
+    <div>
+      <h2>Samdhya</h2>
+      <p>From <em>Awakening</em>, 2003, with Cyprian Consiglio. Scored for berimbau, bodhran and glockenspiel. <a href="https://open.spotify.com/track/1e38GuD0oytmk5kWiUeu2a" target="_blank" rel="noopener">Hear it on Spotify</a></p>
+      <div class="deck">
+        <button class="round" data-toggle-track aria-label="Play Samdhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4v16l13-8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <div class="wave"><div id="wave" aria-hidden="true"></div><input id="seek" type="range" min="0" max="107.8" step="0.1" value="0" aria-label="Seek in Samdhya"></div>
+        <output id="time">0:00 / 1:48</output>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rhythm band" id="rhythm">
+  <div class="wrap split">
+    <div>
+      <h2>Five traditions, one drum</h2>
+      <p>John has explored the rhythms of Africa, the Middle East, India, Indonesia and Cuba. Pick one, press the drum to start it, then tap any bead to change the pattern.</p>
+      <div class="chips" id="places" role="group" aria-label="Choose a tradition"></div>
+      <p id="rnote" aria-live="polite"></p>
+      <label class="tempo" for="tempo">Tempo <input id="tempo" type="range" min="60" max="180" value="100"></label>
+      <p class="acts"><button class="btn line" id="reset">Reset pattern</button></p>
+    </div>
+    <div class="ringbox"><svg id="ring" viewBox="0 0 440 440" role="group" aria-label="Circular rhythm pattern"></svg><ul id="voices"></ul></div>
+  </div>
+</section>
+
+<section class="works band" id="works">
+  <div class="wrap">
+    <div class="split">
+      <h2>Compositions</h2>
+      <div><p>John has written more than thirty works for soloists, duos, chamber groups and film.</p></div>
+    </div>
+    <div class="chips" id="wtabs" role="group" aria-label="Filter works"></div>
+    <ol class="rows" id="worklist"></ol>
+    <button class="btn line" id="allworks">Show all works</button>
+  </div>
+</section>
+
+<section class="records" id="records">
+  <div class="stage" id="stage"><div class="wrap two" id="album" aria-live="polite"></div></div>
+  <div class="wrap shelf" id="shelf" role="group" aria-label="Choose an album"></div>
+  <div class="wrap disco">
+    <div class="dhead">
+      <h2>Discography</h2>
+      <input id="find" type="search" placeholder="Search title, artist or label" aria-label="Search the discography">
+    </div>
+    <div class="chips" id="roles" role="group" aria-label="Filter by John’s role"></div>
+    <p id="count" aria-live="polite"></p>
+    <ol class="rows" id="disco"></ol>
+    <button class="btn line" id="more">Show all recordings</button>
+    <p class="artists">Follow on Spotify: <a href="https://open.spotify.com/artist/6C5V2RjvJ8rhp2H5W1r0fx" target="_blank" rel="noopener">John Pennington</a><a href="https://open.spotify.com/artist/79GiYexUUCxbRPnWAcYQOS" target="_blank" rel="noopener">Cyprian Consiglio</a><a href="https://open.spotify.com/artist/3zyQ5Z2YiP2BqA5yisZjFR" target="_blank" rel="noopener">Animas Ensemble</a></p>
+  </div>
+</section>
+
+<section class="watch band" id="watch">
+  <div class="wrap">
+    <h2>Watch him play</h2>
+    <figure>
+      <div class="screen" id="screen"></div>
+      <figcaption id="playing" aria-live="polite"></figcaption>
+    </figure>
+    <div class="chips" id="vtabs" role="group" aria-label="Choose a video collection"></div>
+    <ul id="vids"></ul>
+  </div>
+</section>
+
+<section class="people band" id="people">
+  <div class="wrap">
+    <h2>Collaborators</h2>
+    <div class="split">
+      <div id="names" role="group" aria-label="Choose a collaborator"></div>
+      <div id="person" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<blockquote class="band"><p class="wrap">When words fail, we fall into the place where everything becomes music.</p></blockquote>
+
+<section class="live band" id="live">
+  <div class="wrap">
+    <div class="dhead"><h2>On stage</h2><div class="arrows"><button id="prev" aria-label="Earlier in the list">←</button><button id="next" aria-label="Further in the list">→</button></div></div>
+    <p>New concert dates will be posted here. Below are some of the stages John has played.</p>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Past performances"></div>
+  <div class="wrap years"><p>Full schedules by year</p><div id="years"></div></div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap split">
+    <img src="img/press-portrait-suit.jpg" width="640" height="800" alt="Portrait of John Pennington in a dark suit">
+    <div>
+      <h2>A lifetime of instruments</h2>
+      <p>One can spend a lifetime mastering an instrument; the violin for example. But a percussionist begins with a multi-faceted view of the musical world and an enticing array of instruments from which to choose.</p>
+      <p>John is an educator, composer, performer, author, producer and conductor. He has performed on A Prairie Home Companion, been a featured performer at six Percussive Arts Society International Conventions, and served as a Cultural Envoy for the U.S. State Department in Lebanon.</p>
+      <p>His studies in world music span African, Middle Eastern, Indonesian, Cuban and South Indian Karnatak traditions, with further study in Haridwar and Delhi, Java and Bali. Perhaps the greatest tribute to his work is the success of his students, who have gone on to become educators, professional musicians and composers.</p>
+      <dl>
+        <div><dt>Doctor of Musical Arts</dt><dd>Arizona State University, 1996</dd></div>
+        <div><dt>Master of Music</dt><dd>University of Michigan, 1988</dd></div>
+        <div><dt>Bachelor of Music</dt><dd>University of Arizona, 1986</dd></div>
+      </dl>
+      <h3>Awards at Augustana University</h3>
+      <dl>
+        <div><dt>Granskou Award for Professional Development</dt><dd>2017–18</dd></div>
+        <div><dt>Carole Bland Cultivating Faculty Excellence Endowment</dt><dd>2009–10 and 2013–14</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="book band" id="book">
+  <div class="wrap split">
+    <div>
+      <h2>Bring John to your stage, class or studio</h2>
+      <p>He is available for concerts, workshops, clinics and recording.</p>
+    </div>
+    <form id="form">
+      <fieldset><legend>What are you planning?</legend><div class="chips">
+        <input type="radio" name="kind" id="k1" value="a concert" checked><label for="k1">Concert</label>
+        <input type="radio" name="kind" id="k2" value="a workshop"><label for="k2">Workshop</label>
+        <input type="radio" name="kind" id="k3" value="a clinic"><label for="k3">Clinic</label>
+        <input type="radio" name="kind" id="k4" value="a recording"><label for="k4">Recording</label>
+      </div></fieldset>
+      <label for="who">Your name</label><input id="who" autocomplete="name" required>
+      <label for="when">When and where</label><input id="when">
+      <label for="msg">Tell John more</label><textarea id="msg" rows="4"></textarea>
+      <p class="acts"><button class="btn">Copy message</button><a class="btn line" id="mail" href="mailto:">Open in email</a></p>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p class="brand">John Pennington</p>
+  <p>© 2026 John Pennington. The rhythm sounds are generated by the page, not recordings of John.</p>
+</div></footer>
+
+<div id="bar" hidden>
+  <button class="round" data-toggle-track aria-label="Play Samdhya"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4v16l13-8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <p><strong>Samdhya</strong><span>Awakening, 2003</span></p>
+  <a href="#records">Records</a>
+</div>
+<audio id="solo" preload="auto" src="media/john-drum-solo.mp3"></audio>
+<audio id="track" preload="metadata" src="media/samdhya.mp3"></audio>
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
