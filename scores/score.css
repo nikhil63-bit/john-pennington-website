@@ -1,0 +1,62 @@
+/* Product pages for scores. Colors, type and buttons come from site.css. */
+.shop{padding-bottom:0}
+.draft{max-width:none;padding:10px max(5vw,16px);background:#2c2820;color:#f0e2c8;font-size:15px;text-align:center}
+.btn.buy{background:var(--acc);border-color:var(--acc);color:#000}
+
+.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(32px,6vw,88px);max-width:1240px;margin:auto;padding:22px 0 clamp(56px,8vw,104px);width:min(100% - 2*max(5vw,16px),1240px)}
+.crumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0;font-size:15px;font-weight:400;position:static;background:none;border:0;padding:0;flex-direction:row;align-items:center}
+.crumbs a,.crumbs span{padding:6px 0;color:var(--mut);font-size:15px}.crumbs a:hover{text-decoration:underline}.crumbs a::after{content:"/";display:inline-block;margin:0 10px;color:#6e6e73}.crumbs span{color:var(--fg)}
+
+.gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-self:start}
+.strip{grid-column:2;grid-row:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;background:#f6f2ea}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}.strip button:focus-visible{outline-offset:-5px;outline-color:#1d1d1f}
+.strip img{width:100%}
+.thumbs{display:flex;flex-direction:column;gap:12px}
+.thumbs button{border:0;padding:0;background:none;border-radius:4px;opacity:.75;transition:opacity .2s}.thumbs button:hover,.thumbs [aria-current=true]{opacity:1}.thumbs [aria-current=true]{outline:2px solid var(--acc);outline-offset:3px}
+.thumbs img{width:100%;border-radius:4px}
+
+.buybox{align-self:start;position:sticky;top:84px}
+.kind{color:var(--acc);font-weight:500}
+.buybox h1{font-size:clamp(40px,5vw,68px);line-height:1;margin-top:10px}
+.for{margin-top:14px;font-size:19px}
+.price{margin-top:24px;color:var(--mut)}.price strong{font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+.gets{color:var(--mut)}
+.buybox .btn{width:100%;min-height:56px;margin-top:20px;font-size:18px}.buybox .btn.look{margin-top:10px;min-height:50px;font-size:17px}
+.note{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--card)}.note.show,.note:target{display:block}
+.ticks{list-style:none;margin:22px 0 0;padding:0;font-size:16px;color:#d2d2d7}.ticks li{position:relative;padding:4px 0 4px 28px}
+.ticks li::before{content:"";position:absolute;left:3px;top:10px;width:13px;height:7px;border:solid var(--acc);border-width:0 0 2px 2px;rotate:-45deg}
+.facts{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:0 28px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.facts div,.facts div:last-child{display:block;border:0;padding:0}.facts dt{font-weight:400;font-size:15px;color:var(--mut)}.facts dd{text-align:left;color:var(--fg);font-weight:500}
+
+.tell,.spec,.more{background:var(--panel)}
+.shop .band .split{align-items:start}.shop .band h2{font-size:clamp(30px,3.6vw,46px)}
+.tell p{color:#d2d2d7;font-size:19px}.tell p+p{margin-top:16px}
+.files{list-style:none;margin:28px 0 0;padding:0}.files li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid var(--line);line-height:1.35}.files li:last-child{border-bottom:1px solid var(--line)}.files b{font-weight:600}.files span{color:var(--mut);white-space:nowrap}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:600;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--mut);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s}[open]>summary::after{rotate:225deg;translate:0 3px}
+details p{padding-bottom:20px;color:#d2d2d7}
+.more ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:32px clamp(20px,4vw,56px)}
+.more img{border-radius:5px;margin-bottom:16px}.more b,.more span{display:block;line-height:1.4}.more b{font-weight:600;font-size:19px}.more span{color:var(--mut)}
+
+/* Stays at the bottom once the main buy button has scrolled away */
+.buybar{position:fixed;z-index:9;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px) max(10px,env(safe-area-inset-bottom));background:#1d1d1f;border-top:1px solid #ffffff2e;translate:0 105%;visibility:hidden;transition:translate .3s,visibility .3s}
+.buybar.show{translate:0;visibility:visible}.buybar p{line-height:1.3}.buybar b,.buybar span{display:block}.buybar b{font-weight:600}.buybar span{font-size:15px;color:var(--mut)}.buybar .btn{flex:none}
+.shop footer{padding-bottom:120px!important}
+
+#viewer{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--fg)}#viewer[open]{display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px max(3vw,16px);border-bottom:1px solid var(--line)}.vbar p{flex:1;font-weight:500}
+.vbar button{min-width:44px;min-height:44px;padding:6px 14px;border:1px solid var(--mut);border-radius:99px;background:none}
+.vpage{flex:1;overflow:auto;padding:16px}.vpage img{width:min(100%,900px);margin:auto}
+body:has(#viewer[open]){overflow:hidden}
+
+@media(max-width:940px){.crumbs{display:flex}.crumbs a,.crumbs span{padding:6px 0}.facts{grid-template-columns:auto 1fr;gap:14px 40px}}
+@media(max-width:760px){
+ .draft{font-size:14px;text-align:left}
+ .product{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}
+ .buybox{position:static}.gallery{display:block}.strip{width:min(100%,44svh*.773);margin:auto}
+ .thumbs{flex-direction:row;justify-content:center;margin-top:12px}.thumbs button{width:44px}
+ .shop .band .split{gap:22px}.spec .split{gap:52px!important}.files li{display:block}.files span{display:block}
+ .more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .shop dl:not(.facts) div{grid-template-columns:auto minmax(0,1fr)}.shop dl:not(.facts) dd{text-align:right}
+}
