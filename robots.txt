@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.johncharlespennington.com/sitemap.xml
+Sitemap: https://www.johnpenningtonmusic.com/sitemap.xml
