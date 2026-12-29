@@ -31,12 +31,12 @@ function showCard(f) {
   showFilm(f, `<a class="card" ${watchLink(f[0])} data-id="${f[0]}" aria-label="Play ${f[1]}"><img src="${still(f[0])}" alt="" loading="lazy"><i></i><strong>${f[1]}</strong></a>`);
 }
 function playFilm(f) {
-  track.pause(); solo.pause(); stopRhythm();
+  track.pause(); solo.pause();
   showFilm(f, f[0] === 'solo'
     ? '<video controls autoplay playsinline poster="img/john-drum-solo-poster.jpg" src="media/john-drum-solo.mp4" aria-label="John Pennington playing a frame drum solo"></video>'
     : `<iframe src="https://www.youtube-nocookie.com/embed/${f[0]}?autoplay=1&playsinline=1&rel=0" title="${f[1]}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
   const v = $('screen').firstElementChild; v.tabIndex = 0; v.focus({ preventScroll: true });
-  if (f[0] === 'solo') v.onplay = () => { track.pause(); solo.pause(); stopRhythm(); };
+  if (f[0] === 'solo') v.onplay = () => { track.pause(); solo.pause(); };
   const box = $('screen').getBoundingClientRect();
   if (box.top < 60 || box.bottom > innerHeight) $('screen').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -62,7 +62,7 @@ function followSolo() {
 }
 drum.onclick = () => {
   if (!solo.paused) return solo.pause();
-  track.pause(); stopRhythm(); stopFilm();
+  track.pause(); stopFilm();
   solo.play().catch(() => { $('hint').textContent = 'The solo could not play'; });
 };
 solo.addEventListener('play', () => {
@@ -86,7 +86,7 @@ function paint() {
   $('time').textContent = `${clock(track.currentTime)} / 1:48`;
 }
 const playTrack = () => track.play().catch(() => { $('time').textContent = 'The track could not play'; });
-document.querySelectorAll('[data-toggle-track]').forEach(b => b.onclick = () => track.paused ? (stopRhythm(), playTrack()) : track.pause());
+document.querySelectorAll('[data-toggle-track]').forEach(b => b.onclick = () => track.paused ? playTrack() : track.pause());
 ['play', 'pause', 'ended'].forEach(n => track.addEventListener(n, () => {
   const on = !track.paused; if (on) $('bar').hidden = false;
   document.querySelectorAll('[data-toggle-track]').forEach(b => {
@@ -96,52 +96,6 @@ document.querySelectorAll('[data-toggle-track]').forEach(b => b.onclick = () => 
 }));
 track.addEventListener('timeupdate', paint);
 seek.oninput = () => { track.currentTime = +seek.value; paint(); };
-
-// Rhythm ring
-const ring = $('ring'), tempo = $('tempo');
-let R, pattern, step = 0, nextAt = 0, timer = 0, beads = [];
-const colors = ['', '#96693a', 'var(--acc)', '#fff'];
-function drawRing() {
-  const n = pattern.length;
-  const at = (a, r) => [220 + r * Math.sin(a), 220 - r * Math.cos(a)].map(v => v.toFixed(1)).join(' ');
-  const teeth = Array.from({ length: 60 }, (_, i) => { const a = i * Math.PI / 30; return `M${at(a - .042, 146)}L${at(a, 133)}L${at(a + .042, 146)}Z`; }).join('');
-  ring.innerHTML = `<g id="skin" role="button" tabindex="0" aria-label="Start or stop the rhythm"><circle cx="220" cy="220" r="152" fill="#8b6b42"/><circle cx="220" cy="220" r="147" fill="#f4ead9"/><path d="${teeth}" fill="#1d1a17"/><circle cx="220" cy="220" r="128" fill="#ecd3ad" stroke="#1d1a17" stroke-width="3"/><ellipse cx="196" cy="188" rx="82" ry="66" fill="#f3e0c0"/><path id="glyph" fill="#1d1a17"/></g>` +
-    pattern.map((_, i) => { const [x, y] = at(i * 2 * Math.PI / n, 191).split(' '); return `<g class="step" role="button" tabindex="0" data-i="${i}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle class="bead" cx="${x}" cy="${y}" r="17"/></g>`; }).join('');
-  beads = [...ring.querySelectorAll('.step')]; beads.forEach((_, i) => drawBead(i)); glyph();
-}
-const glyph = () => $('glyph').setAttribute('d', timer ? 'M196 190h17v60h-17zM227 190h17v60h-17z' : 'M202 186v68l54-34z');
-function drawBead(i) {
-  const v = pattern[i];
-  beads[i].querySelector('.bead').setAttribute('class', 'bead v' + v);
-  beads[i].setAttribute('aria-label', `Step ${i + 1}: ${v ? R.voices[v - 1][0] : 'rest'}`);
-}
-const gap = () => 60 / tempo.value / R.perBeat;
-function run() {
-  while (nextAt < Sound.now() + .12) {
-    const i = step, v = pattern[i], wait = Math.max(0, (nextAt - Sound.now()) * 1000);
-    if (v) Sound.hit(R.voices[v - 1][1], nextAt);
-    setTimeout(() => { if (!timer) return; beads.forEach((b, n) => b.classList.toggle('now', n === i)); if (v) { const s = $('skin'); s.classList.add('hit'); setTimeout(() => s.classList.remove('hit'), 70); } }, wait);
-    nextAt += gap(); step = (step + 1) % pattern.length;
-  }
-}
-function startRhythm() { track.pause(); solo.pause(); stopFilm(); Sound.start(); step = 0; nextAt = Sound.now() + .08; timer = setInterval(run, 30); run(); glyph(); }
-function stopRhythm() { clearInterval(timer); timer = 0; beads.forEach(b => b.classList.remove('now')); if ($('glyph')) glyph(); }
-function tapRing(e) {
-  const s = e.target.closest('.step');
-  if (s) { const i = +s.dataset.i; pattern[i] = (pattern[i] + 1) % (R.voices.length + 1); drawBead(i); if (pattern[i] && !timer) Sound.hit(R.voices[pattern[i] - 1][1]); }
-  else if (e.target.closest('#skin')) timer ? stopRhythm() : startRhythm();
-}
-ring.onclick = tapRing;
-ring.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapRing(e); } };
-function loadRhythm(i) {
-  R = DATA.rhythms[i]; pattern = [...R.pattern]; tempo.value = R.tempo; step = 0;
-  $('rnote').innerHTML = `<strong>${R.name}</strong>${R.note}`;
-  $('voices').innerHTML = R.voices.map((v, n) => `<li style="--v:${colors[n + 1]}">${v[0]}</li>`).join('');
-  drawRing();
-}
-choose($('places'), DATA.rhythms.map(r => r.place), loadRhythm);
-$('reset').onclick = () => { pattern = [...R.pattern]; tempo.value = R.tempo; step %= pattern.length; beads.forEach((_, i) => drawBead(i)); };
-document.addEventListener('visibilitychange', () => document.hidden && stopRhythm());
 
 // Albums
 const SPOTIFY = 'https://open.spotify.com/album/';
@@ -214,7 +168,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     if (!isIntersecting) return;
     seen.unobserve(t); t.classList.add('in'); setTimeout(() => t.classList.remove('rise', 'in'), 1300);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.release .wrap>*,.listen .wrap>*,.works .split,.rhythm .split>*,.shelf,.dhead,.watch h2,.watch figure,.people h2,.people .split>*,.reel,.about .split>*,.book .split>*').forEach(t => {
+  document.querySelectorAll('.release .wrap>*,.listen .wrap>*,.works .split,.shelf,.dhead,.watch h2,.watch figure,.people h2,.people .split>*,.reel,.about .split>*,.book .split>*').forEach(t => {
     if (t.getBoundingClientRect().top > innerHeight) { t.classList.add('rise'); seen.observe(t); }
   });
 }

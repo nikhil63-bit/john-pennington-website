@@ -4,15 +4,6 @@ const DATA = {
   strokes: [0.38,0.72,1.04,1.32,1.52,1.74,2.92,3.12,3.46,4.54,4.76,4.96,5.2,6.52,6.86,7.64,7.94,8.14,8.38,8.6,9.02,9.72,9.92,10.26,10.68,11.34,11.54,11.76,11.96,12.3,12.74,13.02,13.32,13.74,14.12,15,15.22,15.82,16.2,16.64,17.2,17.58,18.4,18.9,19.26,19.56,19.98,20.18,20.72,21.16,21.7,22.6,22.94,23.24,23.8,24.1,24.5,24.94,25.72,25.94,26.28,26.68,27.34,27.76,28.18,28.58,28.98,29.2,29.52,29.82,30.38,30.7,31.06,31.54,32.08,32.38,32.6,32.8,33.2,33.6,34,34.22],
   wave: [30,30,44,41,39,44,47,47,51,43,48,43,41,51,45,41,45,36,48,50,38,49,47,45,50,47,49,48,44,50,46,48,69,95,58,80,89,40,97,80,59,94,57,79,95,42,97,73,54,93,56,75,94,39,89,73,49,94,59,71,87,43,90,76,51,96,67,76,92,59,89,87,49,97,67,75,93,61,89,93,56,92,75,67,89,88,90,89,51,99,70,70,91,62,77,91,56,93,76,61,93,73,75,90,48,88,78,85,100,70,77,91,50,86,86,57,96,71,78,86,54,89,84,52,94,74,72,87,89,66,19,10,4,2,1,0,0,0,0,0],
 
-  // pattern: 0 rest, 1 to 3 = the voices in order, starting at the top of the drum
-  rhythms: [
-    { place: 'Middle East', name: 'Maqsum', tempo: 100, perBeat: 2, voices: [['Dum', 'dum'], ['Tek', 'tek']], pattern: [1,2,0,2,1,0,2,0], note: 'Two strokes carry it: the deep dum at the center of the skin and the bright tek at the rim.' },
-    { place: 'Cuba', name: 'Son clave', tempo: 92, perBeat: 4, voices: [['Clave', 'clave'], ['Drum', 'dum']], pattern: [1,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0], note: 'Five strokes, three then two. The rest of the band organizes itself around them.' },
-    { place: 'Africa', name: 'Standard bell pattern', tempo: 116, perBeat: 3, voices: [['Bell', 'bell'], ['Drum', 'dum']], pattern: [1,0,1,0,1,1,0,1,0,1,0,1], note: 'Seven bell strokes across twelve pulses, a timeline heard in much West African ensemble drumming.' },
-    { place: 'India', name: 'Tintal', tempo: 132, perBeat: 1, voices: [['With bass', 'dha'], ['Without bass', 'na']], pattern: [1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1], note: 'Sixteen beats in four groups of four. The bass drops away in the third group, then returns to lead back to the first beat.' },
-    { place: 'Indonesia', name: 'Lancaran', tempo: 132, perBeat: 1, voices: [['Gong', 'gong'], ['Kenong', 'kenong'], ['Kethuk', 'kethuk']], pattern: [1,3,0,3,2,3,0,3,2,3,0,3,2,3,0,3], note: 'A Javanese gamelan cycle, simplified. Each round closes on the great gong, shown here at the top.' }
-  ],
-
   // spotify: the album's id on open.spotify.com, or '' when it isn't there
   albums: [
     { id: 'come-hidden-wisdom', title: 'Come, Hidden Wisdom', by: 'With Cyprian Consiglio and Animas Ensemble, 2026', color: '#2b6178', text: 'Music for Christmastide in 14 tracks, from “O Come O Come Emmanuel” and “In the Bleak Midwinter” to “Stelutis Alpinis” and the title piece.', spotify: '6Lp3zlN4SxnXNqXpAlNhnA' },
