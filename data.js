@@ -99,6 +99,7 @@ const DATA = {
   ],
 
   playYouTubeHere: true, // false opens videos on YouTube instead
+  sendInquiries: true, // false shows the form without sending
   videos: {
     // 'solo' is John's own film in media/; the rest are YouTube ids
     'Solos and originals': [['HqyZaO24zb8','Animas Run','Bodhran solo by John Pennington'],['solo','Frame drum solo','34 seconds'],['hBRw_EoirX0','Nine Lives','Performed by John Pennington'],['Qf79WuOcybU','Glass Façade','For two percussionists, by John Pennington']],

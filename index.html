@@ -168,17 +168,19 @@
       <h2>Bring John to your stage, class or studio</h2>
       <p>He is available for concerts, workshops, clinics and recording.</p>
     </div>
-    <form id="form">
+    <form id="form" method="post" action="/api/inquiry">
       <fieldset><legend>What are you planning?</legend><div class="chips">
-        <input type="radio" name="kind" id="k1" value="a concert" checked><label for="k1">Concert</label>
-        <input type="radio" name="kind" id="k2" value="a workshop"><label for="k2">Workshop</label>
-        <input type="radio" name="kind" id="k3" value="a clinic"><label for="k3">Clinic</label>
-        <input type="radio" name="kind" id="k4" value="a recording"><label for="k4">Recording</label>
+        <input type="radio" name="kind" id="k1" value="Concert" checked><label for="k1">Concert</label>
+        <input type="radio" name="kind" id="k2" value="Workshop"><label for="k2">Workshop</label>
+        <input type="radio" name="kind" id="k3" value="Clinic"><label for="k3">Clinic</label>
+        <input type="radio" name="kind" id="k4" value="Recording"><label for="k4">Recording</label>
       </div></fieldset>
-      <label for="who">Your name</label><input id="who" autocomplete="name" required>
-      <label for="when">When and where</label><input id="when">
-      <label for="msg">Tell John more</label><textarea id="msg" rows="4"></textarea>
-      <p class="acts"><button class="btn">Copy message</button><a class="btn line" id="mail" href="mailto:">Open in email</a></p>
+      <label for="who">Your name</label><input id="who" autocomplete="name" maxlength="100" required>
+      <label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="when">When and where <small>(optional)</small></label><input id="when" maxlength="200">
+      <label for="msg">Tell John more <small>(optional)</small></label><textarea id="msg" rows="4" maxlength="5000"></textarea>
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <p class="acts"><button class="btn" id="send">Send inquiry</button></p>
       <p id="sent" role="status"></p>
     </form>
   </div>

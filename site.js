@@ -173,14 +173,24 @@ if (!calm.matches && 'IntersectionObserver' in window) {
   });
 }
 
-// Booking message
-const form = $('form');
-const message = () => `Hello John,\n\nI’m interested in ${form.kind.value} with you.${$('when').value ? `\nWhen and where: ${$('when').value}` : ''}${$('msg').value ? `\n\n${$('msg').value}` : ''}\n\n${$('who').value}`;
-form.oninput = () => { $('mail').href = `mailto:?subject=${encodeURIComponent('Booking inquiry: ' + form.kind.value.replace(/^a /, ''))}&body=${encodeURIComponent(message())}`; };
-form.oninput();
+// Inquiry form: api/inquiry.mjs emails it to John
+const form = $('form'), opened = Date.now();
 form.onsubmit = async e => {
   e.preventDefault();
-  try { await navigator.clipboard.writeText(message()); $('sent').textContent = 'Copied. Paste it into an email to John.'; }
-  catch { $('sent').textContent = 'Copying was blocked. Select your text and copy it instead.'; }
+  const send = $('send'), say = t => { $('sent').textContent = t; };
+  if (send.disabled) return;
+  if (!DATA.sendInquiries) return say('This is a preview, so nothing was sent.');
+  send.disabled = true; send.textContent = 'Sending…'; say('');
+  try {
+    const r = await fetch('/api/inquiry', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout?.(20000),
+      body: JSON.stringify({ kind: form.kind.value, name: $('who').value, email: $('email').value, when: $('when').value,
+        message: $('msg').value, website: $('website').value, seconds: (Date.now() - opened) / 1000 }),
+    });
+    if (r.ok) { form.reset(); say('Thank you. Your inquiry is on its way to John.'); }
+    else if (r.status === 400) { say((await r.json()).error); }
+    else say(r.status === 429 ? 'Too many messages just now. Please try again in a few minutes.' : 'That didn’t send. Your message is still here, so please try again in a few minutes.');
+  } catch { say('That didn’t send. Check your connection and try again. Your message is still here.'); }
+  send.disabled = false; send.textContent = 'Send inquiry';
 };
 }
