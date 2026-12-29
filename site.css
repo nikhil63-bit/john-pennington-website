@@ -111,7 +111,9 @@ blockquote{margin:0}blockquote p{font-size:clamp(32px,5.6vw,76px);font-weight:50
 .years{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-weight:500}#years{display:flex;flex-wrap:wrap;gap:0 18px}#years a{padding:10px 0}
 
 .about img{width:100%;border-radius:14px;max-height:680px;object-fit:cover;object-position:50% 10%}.about p{margin-top:18px;color:#d2d2d7}
-dl{margin:28px 0 0}.about h3{font-size:22px;margin-top:40px}h3+dl{margin-top:14px}dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:10px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--mut)}
+dl{margin:28px 0 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:600;line-height:1.35;text-wrap:balance}dd{margin:0;color:var(--mut);line-height:1.35;text-align:right}
+.about h3{font-size:22px;margin-top:44px}h3+dl{margin-top:16px}
 .links a{display:inline-block;padding:8px 10px 8px 0}
 
 .book .split{align-items:start}.book h2+p{margin-top:20px;font-size:20px}
@@ -136,6 +138,7 @@ footer{color:var(--mut);padding-block:44px!important}footer .brand{color:var(--f
 @keyframes drift{to{opacity:.15;translate:0 70px}}
 
 @media(max-width:940px){
+ dl div{grid-template-columns:minmax(0,1fr)}dd{text-align:left}
  #menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:#000;flex-direction:column;align-items:stretch;gap:0;padding:4px max(5vw,16px) 24px;font-size:22px;border-bottom:1px solid var(--line)}
  nav.open{display:flex}nav a{padding:11px 0}nav .cta{text-align:center;margin-top:10px}
 }
