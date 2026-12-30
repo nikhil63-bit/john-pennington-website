@@ -42,9 +42,9 @@ document.querySelectorAll('[data-buy]').forEach(a => a.onclick = e => {
   $('checkout').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 });
 
-// The bottom bar appears once the main buy button has scrolled off the top or sits below the screen
+// The buy bar under the header appears whenever the main buy button is off screen or behind the header
 const bar = $('buybar');
-new IntersectionObserver(([e]) => { const on = !e.isIntersecting; bar.classList.toggle('show', on); bar.inert = !on; }).observe(document.querySelector('.buybox .buy'));
+new IntersectionObserver(([e]) => { const on = !e.isIntersecting; bar.classList.toggle('show', on); bar.inert = !on; }, { rootMargin: '-60px 0px 0px' }).observe(document.querySelector('.buybox .buy'));
 
 const film = $('film');
 if (film) film.onclick = e => {
