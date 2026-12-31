@@ -1,10 +1,12 @@
 # John Pennington's website
 
-A plain HTML, CSS and JavaScript site. There is nothing to install or build: Vercel serves these files as they are.
+A plain HTML, CSS and JavaScript site. There is nothing to install. When Vercel publishes the site, it runs `build.mjs`, which writes the lists from `data.js` into the page so search engines can read them all.
 
 - `index.html`: page text and sections
-- `data.js`: albums, discography, videos, collaborators and past performances. Most updates happen here.
+- `data.js`: albums, discography, videos, collaborators and past performances. Most updates happen here, and only here: the lists in the page and the search engine labels follow from it. For a new YouTube video, also add its upload date under `videoDates`.
 - `site.css`, `site.js`: look and behavior
+- `lists.js`: how each list from `data.js` looks on the page
+- `build.mjs`: the publishing step. If it fails, Vercel keeps the current site up. Never commit the `index.html` it writes; the lists in the repository's copy stay empty.
 - `scores/`: one product page per score. `glass-facade.html` is a preview with placeholder details and doubles as the template; the note at its top says how to copy it. Never add full score PDFs, because this repository is public.
 - `img/`, `media/`, `schedules/`: photos, audio, video and past schedules
 - `api/inquiry.mjs`: emails the contact form to John through Resend. The address and key are settings in Vercel. Never put them in these files, because this repository is public.
