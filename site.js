@@ -1,5 +1,8 @@
 {
 const $ = id => document.getElementById(id);
+// The published page already holds every list (see build.mjs). Anywhere else, fill them in now.
+for (const id in LISTS.html) if (!$(id).firstElementChild) $(id).innerHTML = LISTS.html[id](DATA).join('');
+const { esc, watchLink, still } = LISTS;
 // A row of buttons where one is chosen
 function choose(box, labels, onPick) {
   box.innerHTML = labels.map(l => `<button type="button" aria-pressed="false">${l}</button>`).join('');
@@ -19,8 +22,6 @@ addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 // Film screen: a title card until someone presses play
 let film = null;
-const watchLink = id => id === 'solo' ? 'href="media/john-drum-solo.mp4"' : `href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"`;
-const still = id => id === 'solo' ? 'img/john-drum-solo-poster.jpg' : `img/film/${id}.jpg`;
 function markFilm() { document.querySelectorAll('#vids a').forEach(a => a.classList.toggle('current', a.dataset.id === film?.[0])); }
 function showFilm(f, html) {
   film = f; $('screen').innerHTML = html;
@@ -98,18 +99,19 @@ track.addEventListener('timeupdate', paint);
 seek.oninput = () => { track.currentTime = +seek.value; paint(); };
 
 // Albums
-const SPOTIFY = 'https://open.spotify.com/album/';
-const pickAlbum = choose($('shelf'), DATA.albums.map(a => `<img src="img/${a.id}.jpg" alt="${a.title}" width="200" height="200">`), i => {
-  const a = DATA.albums[i]; $('stage').style.setProperty('--tint', a.color);
-  $('album').innerHTML = `<img class="cover" src="img/${a.id}.jpg" alt="" width="200" height="200"><div><h2>${a.title}</h2><p class="by">${a.by}</p><p>${a.text}</p>${a.spotify ? `<p class="acts"><a class="btn" href="${SPOTIFY + a.spotify}" target="_blank" rel="noopener">Listen on Spotify</a></p>` : '<p class="by">Not on Spotify</p>'}</div>`;
+const pickAlbum = choose($('shelf'), DATA.albums.map(a => `<img src="img/${a.id}.jpg" alt="${esc(a.title)}" width="200" height="200">`), i => {
+  $('stage').style.setProperty('--tint', DATA.albums[i].color);
+  [...$('album').children].forEach((el, n) => el.hidden = n !== i);
 });
-pickAlbum(1); // the first album already has its own section
+pickAlbum(LISTS.FIRST.album); // the first album already has its own section
 
 // Compositions
 let group = -1, allWorks = false;
+const showOnly = (list, picked) => [...list.children].forEach((li, i) => li.hidden = !picked.has(i));
+const indexes = (rows, match) => rows.flatMap((r, i) => match(r) ? [i] : []);
 function listWorks() {
-  const hits = DATA.works.filter(w => group < 0 || w[3] === group), top = 8, cut = !allWorks && hits.length > top;
-  $('worklist').innerHTML = (cut ? hits.slice(0, top) : hits).map(([t, w, n, , id]) => `<li><b>${t}</b><span>${w}</span><span class="r">${n}</span><span class="do">${id ? `<a ${watchLink(id)} data-id="${id}" aria-label="Watch ${t}">Watch</a>` : ''}</span></li>`).join('');
+  const hits = indexes(DATA.works, w => group < 0 || w[3] === group), top = LISTS.FIRST.works, cut = !allWorks && hits.length > top;
+  showOnly($('worklist'), new Set(cut ? hits.slice(0, top) : hits));
   $('allworks').hidden = !cut;
 }
 choose($('wtabs'), ['All', ...DATA.workGroups], i => { group = i - 1; listWorks(); });
@@ -119,10 +121,10 @@ $('allworks').onclick = () => { allWorks = true; listWorks(); };
 let role = '', showAll = false;
 function listDisco() {
   const q = $('find').value.trim().toLowerCase();
-  const hits = DATA.disco.filter(d => (!role || (role === 'On Spotify' ? d[4] : d[3].includes(role))) && d.slice(0, 4).join(' ').toLowerCase().includes(q));
-  const top = innerWidth < 760 ? 6 : 10, cut = !showAll && !q && !role && hits.length > top;
+  const hits = indexes(DATA.disco, d => (!role || (role === 'On Spotify' ? d[4] : d[3].includes(role))) && d.slice(0, 4).join(' ').toLowerCase().includes(q));
+  const top = innerWidth < 760 ? 6 : LISTS.FIRST.disco, cut = !showAll && !q && !role && hits.length > top;
   $('count').textContent = hits.length ? `${hits.length} recording${hits.length === 1 ? '' : 's'}` : 'No recordings match. Try another word or role.';
-  $('disco').innerHTML = (cut ? hits.slice(0, top) : hits).map(([y, t, w, r, u]) => `<li><span class="y">${y}</span><b>${t}</b><span>${w}</span><span class="r">${r}</span>${u ? `<a href="${SPOTIFY + u}" target="_blank" rel="noopener" aria-label="Listen to ${t} on Spotify">Spotify</a>` : ''}</li>`).join('');
+  showOnly($('disco'), new Set(cut ? hits.slice(0, top) : hits));
   $('more').hidden = !cut;
 }
 choose($('roles'), ['All', 'On Spotify', ...DATA.roles], i => { role = ['', 'On Spotify', ...DATA.roles][i]; listDisco(); });
@@ -132,7 +134,7 @@ $('more').onclick = () => { showAll = true; listDisco(); };
 // Videos
 const sets = Object.entries(DATA.videos);
 choose($('vtabs'), sets.map(s => s[0]), i => {
-  $('vids').innerHTML = sets[i][1].map(([id, t, d]) => `<li><a ${watchLink(id)} data-id="${id}"><img src="${still(id)}" width="800" height="450" alt="" loading="lazy"><span><b>${t}</b><span>${d}</span></span></a></li>`).join('');
+  [...$('vids').children].forEach(li => li.hidden = +li.dataset.set !== i);
   markFilm();
 });
 showCard(sets[0][1][0]);
@@ -149,16 +151,15 @@ track.addEventListener('play', () => { solo.pause(); stopFilm(); });
 
 // Collaborators
 choose($('names'), DATA.people.map(p => `${p[0]}<span>${p[1]}</span>`), i => {
-  const p = DATA.people[i]; $('person').innerHTML = `<img src="img/${p[2]}.jpg" alt="John Pennington with ${p[0]}"><p>${p[3]}</p>`;
+  [...$('person').children].forEach((el, n) => el.hidden = n !== i);
+  $('person').children[i].querySelector('img').loading = 'eager';
 });
 
 // Stages
 const reel = $('reel');
-reel.innerHTML = DATA.stages.map(([y, t, d]) => `<article><b>${y}</b><h3>${t}</h3><p>${d}</p></article>`).join('');
 const slide = d => reel.scrollBy({ left: d * 324, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 $('prev').onclick = () => slide(-1); $('next').onclick = () => slide(1);
 reel.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); slide(d); } };
-$('years').innerHTML = DATA.years.map(([y, u]) => `<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join('');
 
 // Scroll motion: blocks below the fold rise in once, and the quote lights up word by word (in CSS)
 const quote = document.querySelector('blockquote p');

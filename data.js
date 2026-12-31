@@ -110,6 +110,35 @@ const DATA = {
     'Music in the Mountains': [['yBNAg5TwFLU','Chromatic Fox Trot','George Hamilton Green'],['wH-8PZF47TQ','Choro No. 9','Augusto Marcellino']]
   },
 
+  // when each video went up on YouTube. Search engines need it: a video without a date still shows on the page, but isn't labeled for them
+  videoDates: {
+    'HqyZaO24zb8': '2010-11-24T14:25:51-08:00',
+    'hBRw_EoirX0': '2020-05-06T06:59:17-07:00',
+    'Qf79WuOcybU': '2010-11-29T10:38:20-08:00',
+    'BIUnETHSIZM': '2009-06-21T03:14:55-07:00',
+    'AEWoOr-2ItA': '2009-06-20T18:47:36-07:00',
+    'vveWK71JS94': '2010-07-08T18:28:09-07:00',
+    'Oaf4KJ26lCU': '2009-06-20T20:58:39-07:00',
+    'fJfdpTr9qFA': '2009-06-23T20:05:08-07:00',
+    '942Z-_LmQTk': '2009-06-20T15:21:08-07:00',
+    '99zgc9MLF9I': '2010-11-24T14:51:10-08:00',
+    'yZ6jRtbwm0Y': '2010-11-24T14:45:17-08:00',
+    'Apnu1uGanms': '2010-11-29T11:21:40-08:00',
+    '0a3l2aEw764': '2010-11-29T11:07:17-08:00',
+    'JDwrWq99f4E': '2010-11-29T10:55:11-08:00',
+    'S8Lx_Zs3uJA': '2010-11-24T15:07:46-08:00',
+    '_WUDsl2G_t8': '2012-02-26T06:12:50-08:00',
+    'sFa_XoPB4Yk': '2012-07-31T23:17:21-07:00',
+    '5MDEjtvg8BI': '2012-07-31T22:55:09-07:00',
+    'YAT2RUMEJCM': '2012-06-22T12:18:52-07:00',
+    'CAjvcF0-wHg': '2012-06-22T12:25:32-07:00',
+    '7dqNy12__TQ': '2013-12-09T08:34:52-08:00',
+    'aNpplWDfQSg': '2012-06-02T20:52:18-07:00',
+    'tkl0YA4Cp10': '2012-06-02T20:07:22-07:00',
+    'yBNAg5TwFLU': '2012-07-31T16:23:35-07:00',
+    'wH-8PZF47TQ': '2012-07-31T23:32:44-07:00'
+  },
+
   people: [
     ['Cyprian Consiglio','Voice and percussion','collab-cyprian-consiglio','Long-time collaborators, Camaldolese monk Cyprian Consiglio (voice and guitar) and John have drawn from a variety of holy texts, from many traditions, and from secular poets grounded in mysticism. They have performed together on three continents.'],
     ['Stephen Dunn','Trumpet and percussion','collab-stephen-dunn','A duo of more than ten years. Their first CD, Old News, takes its name from a piece on the recording and from the long history that links trumpet and percussion. Concerts mix commissioned works, original compositions and arrangements of Piazzolla, Bach, Vivaldi and Ravel.'],
