@@ -39,6 +39,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border
 details p{padding-bottom:20px;color:#d2d2d7}
 
 .spec dl div{grid-template-columns:minmax(0,10em) minmax(0,1fr)}.spec dd{text-align:right}
+.roster{grid-column:1/-1}.roster .files li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr)}.roster .files span{white-space:normal;color:#d2d2d7}
 .sub{margin-top:10px;color:var(--mut)}
 .versions .files{margin-top:0}.versions .files li{display:block;padding:20px 0}.versions .files b{font-size:19px}.versions .files p{margin-top:6px;color:#d2d2d7}
 
@@ -67,6 +68,6 @@ body:has(#viewer[open]){overflow:hidden}
  .product{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:78px}
  .buybox{position:static}.buybar{gap:10px}.buybar .btn{padding-inline:18px}.gallery{display:block}.strip{width:min(100%,44svh*.773);margin:auto}
  .thumbs{flex-direction:row;justify-content:center;margin-top:12px}.thumbs button{width:44px}
- .shop .band .split{gap:22px}.spec .split{gap:52px!important}.files li{display:block}.files span{display:block}
+ .shop .band .split{gap:22px}.spec .split{gap:52px!important}.files li,.roster .files li{display:block}.files span{display:block}
  .shop dl:not(.facts) div{grid-template-columns:auto minmax(0,1fr)}.shop dl:not(.facts) dd{text-align:right}
 }
