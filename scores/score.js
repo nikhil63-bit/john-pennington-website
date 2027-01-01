@@ -10,8 +10,8 @@ addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 // Gallery: swipe or pick a small picture, and press the large one to read it full screen
 const strip = $('strip'), pages = [...strip.querySelectorAll('img')];
-// What each picture is called: its data-label if it has one, otherwise a cover followed by sample pages
-const label = i => pages[i].dataset.label || (i ? `Sample page ${i} of ${pages.length - 1}` : 'Cover');
+// The cover comes first, then the sample pages. Each one's name is its data-label.
+const label = i => pages[i].dataset.label;
 $('thumbs').innerHTML = pages.map((p, i) => `<button type="button" aria-label="Show ${label(i)}"><img src="${p.getAttribute('src')}" width="76" height="98" alt=""></button>`).join('');
 const thumbs = [...$('thumbs').children];
 const mark = () => { const now = Math.round(strip.scrollLeft / strip.clientWidth); thumbs.forEach((t, i) => t.setAttribute('aria-current', i === now)); };
@@ -30,7 +30,7 @@ function show(i) {
 }
 const open = i => { show(i); viewer.showModal(); };
 strip.querySelectorAll('button').forEach((b, i) => b.onclick = () => open(i));
-$('look').onclick = () => open(pages[0].dataset.label ? 0 : 1);
+$('look').onclick = () => open(pages.length > 1 ? 1 : 0);
 $('vprev').onclick = () => show(at - 1); $('vnext').onclick = () => show(at + 1); $('vclose').onclick = () => viewer.close();
 viewer.onkeydown = e => { const n = at + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0); if (n !== at && pages[n]) show(n); };
 viewer.onclose = () => go(at, 'auto');
