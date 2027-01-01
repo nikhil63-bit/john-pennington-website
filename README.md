@@ -7,7 +7,7 @@ A plain HTML, CSS and JavaScript site. There is nothing to install. When Vercel 
 - `site.css`, `site.js`: look and behavior
 - `lists.js`: how each list from `data.js` looks on the page
 - `build.mjs`: the publishing step. If it fails, Vercel keeps the current site up. Never commit the `index.html` it writes; the lists in the repository's copy stay empty.
-- `scores/`: one product page per score. `glass-facade.html` is a preview with placeholder details and doubles as the template; the note at its top says how to copy it. `four-directions.html` is John’s first real score. Never add full score PDFs, because this repository is public.
+- `scores/`: one product page per score. To add one, copy `four-directions.html`; the note at its top says what to change. Never add full score PDFs, because this repository is public.
 - `img/`, `media/`, `schedules/`: photos, audio, video and past schedules
 - `api/inquiry.mjs`: emails the contact form to John through Resend. The address and key are settings in Vercel. Never put them in these files, because this repository is public.
 - `vercel.json`: sends the old site's page addresses to the matching new sections. It also keeps search engines away from the temporary vercel.app address until the real domain is connected.

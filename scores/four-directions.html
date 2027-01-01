@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <!--
-  Product page for one score. How to copy this page for another score is explained at the top of glass-facade.html.
-  Before this one goes on sale: set the real price in three places (the "Product" block, the buy box, the bar in the header),
-  put the checkout address in the two data-buy links, delete the robots line, the "draft" strip and the #checkout note,
-  add the page to sitemap.xml, and link to it from the home page.
-  Never put the full score or parts in this repository: it is public. Sample pages only.
+  Product page for one score, and the template for the next one. To add a score, copy this file, rename it, and change:
+  1. the title, description and addresses at the top, and the name, price and image in the "Product" block
+  2. the pictures in "gallery" (data-label is the name shown above each), the price, and the sections below
+  3. the recording: the audio file, its length in seconds (max on the "seek" slider), the time shown, and data-wave, the
+     heights of the bars. Without a recording, delete the "hearbox" block and the play button in "buybar".
+  Before a score goes on sale: put the checkout address in the two data-buy links, delete the robots line, the "draft" strip
+  and the #checkout note, add the page to sitemap.xml, and link to it from the home page.
+  The price is in three places: the "Product" block, the buy box and the bar in the header.
+  Never put a full score or its parts in this repository: it is public. Sample pages only.
 -->
 <head>
 <meta charset="utf-8">
