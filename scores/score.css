@@ -7,7 +7,7 @@
 .crumbs a,.crumbs span{padding:6px 0;color:var(--mut);font-size:15px}.crumbs a:hover{text-decoration:underline}.crumbs a::after{content:"/";display:inline-block;margin:0 10px;color:#6e6e73}.crumbs span{color:var(--fg)}
 
 .gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-self:start}
-.strip{grid-column:2;grid-row:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;background:#f6f2ea}.strip::-webkit-scrollbar{display:none}
+.strip{align-self:start;grid-column:2;grid-row:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;background:#f6f2ea}.strip::-webkit-scrollbar{display:none}
 .strip button{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}.strip button:focus-visible{outline-offset:-5px;outline-color:#1d1d1f}
 .strip img{width:100%}
 .thumbs{display:flex;flex-direction:column;gap:12px}
@@ -38,6 +38,16 @@ details p{padding-bottom:20px;color:#d2d2d7}
 .more ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:32px clamp(20px,4vw,56px)}
 .more img{border-radius:5px;margin-bottom:16px}.more b,.more span{display:block;line-height:1.4}.more b{font-weight:600;font-size:19px}.more span{color:var(--mut)}
 
+.spec dl div{grid-template-columns:minmax(0,10em) minmax(0,1fr)}.spec dd{text-align:right}
+.sub{margin-top:10px;color:var(--mut)}
+.versions{background:var(--panel)}.versions .files{margin-top:0}.versions .files li{display:block;padding:20px 0}.versions .files b{font-size:19px}.versions .files p{margin-top:6px;color:#d2d2d7}
+
+/* Recording player in the buy box */
+.hearbox{margin-top:22px;padding:14px 18px 16px;border-radius:14px;background:var(--panel)}.hearbox>p{font-weight:500}
+.hearbox .deck{flex-wrap:nowrap;gap:16px;margin-top:10px}.hearbox .round{width:52px;height:52px}.hearbox .round svg{width:22px}
+.hearbox .wave{flex:1;height:44px}.hearbox #wave{gap:clamp(1px,.15vw,2px)}.hearbox #time{width:auto;font-size:14px;color:var(--mut)}
+.buybar p{flex:1;max-width:none}.buybar .round{width:46px;height:46px}.buybar .round svg{width:19px}
+
 /* Hangs from the header while the main buy button is out of view */
 .buybar{position:absolute;inset:100% 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);background:#1d1d1f;border-bottom:1px solid #ffffff2e;opacity:0;translate:0 -8px;visibility:hidden;transition:opacity .2s,translate .2s,visibility .2s}
 .top #nav{z-index:1}
@@ -55,7 +65,7 @@ body:has(#viewer[open]){overflow:hidden}
 @media(max-width:760px){
  .draft{font-size:14px;text-align:left}
  .product{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:78px}
- .buybox{position:static}.gallery{display:block}.strip{width:min(100%,44svh*.773);margin:auto}
+ .buybox{position:static}.buybar{gap:10px}.buybar .btn{padding-inline:18px}.gallery{display:block}.strip{width:min(100%,44svh*.773);margin:auto}
  .thumbs{flex-direction:row;justify-content:center;margin-top:12px}.thumbs button{width:44px}
  .shop .band .split{gap:22px}.spec .split{gap:52px!important}.files li{display:block}.files span{display:block}
  .more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
