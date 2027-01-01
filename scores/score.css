@@ -2,7 +2,7 @@
 .draft{max-width:none;padding:10px max(5vw,16px);background:#2c2820;color:#f0e2c8;font-size:15px;text-align:center}
 .btn.buy{background:var(--acc);border-color:var(--acc);color:#000}
 
-.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(32px,6vw,88px);max-width:1240px;margin:auto;padding:22px 0 clamp(56px,8vw,104px);width:min(100% - 2*max(5vw,16px),1240px)}
+.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px clamp(32px,6vw,88px);max-width:1240px;margin:auto;padding:22px 0 clamp(48px,6vw,88px);width:min(100% - 2*max(5vw,16px),1240px)}
 .crumbs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0;font-size:15px;font-weight:400;position:static;background:none;border:0;padding:0;flex-direction:row;align-items:center}
 .crumbs a,.crumbs span{padding:6px 0;color:var(--mut);font-size:15px}.crumbs a:hover{text-decoration:underline}.crumbs a::after{content:"/";display:inline-block;margin:0 10px;color:#6e6e73}.crumbs span{color:var(--fg)}
 
@@ -27,7 +27,9 @@
 .facts{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:0 28px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .facts div,.facts div:last-child{display:block;border:0;padding:0}.facts dt{font-weight:400;font-size:15px;color:var(--mut)}.facts dd{text-align:left;color:var(--fg);font-weight:500}
 
-.tell,.spec{background:var(--panel)}
+/* Sections alternate charcoal and black, so each gap has one change of color in its middle. Keep that when adding or removing one. */
+.shop main .band{padding-block:clamp(48px,6vw,88px)}
+.shop main .band:nth-of-type(odd),.shop footer{background:var(--panel)}
 .shop .band .split{align-items:start}.shop .band h2{font-size:clamp(30px,3.6vw,46px)}
 .tell p{color:#d2d2d7;font-size:19px}.tell p+p{margin-top:16px}
 .files{list-style:none;margin:28px 0 0;padding:0}.files li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid var(--line);line-height:1.35}.files li:last-child{border-bottom:1px solid var(--line)}.files b{font-weight:600}.files span{color:var(--mut);white-space:nowrap}
@@ -38,7 +40,7 @@ details p{padding-bottom:20px;color:#d2d2d7}
 
 .spec dl div{grid-template-columns:minmax(0,10em) minmax(0,1fr)}.spec dd{text-align:right}
 .sub{margin-top:10px;color:var(--mut)}
-.versions{background:var(--panel)}.versions .files{margin-top:0}.versions .files li{display:block;padding:20px 0}.versions .files b{font-size:19px}.versions .files p{margin-top:6px;color:#d2d2d7}
+.versions .files{margin-top:0}.versions .files li{display:block;padding:20px 0}.versions .files b{font-size:19px}.versions .files p{margin-top:6px;color:#d2d2d7}
 
 /* Recording player in the buy box */
 .hearbox{margin-top:22px;padding:14px 18px 16px;border-radius:14px;background:var(--panel)}.hearbox>p{font-weight:500}
