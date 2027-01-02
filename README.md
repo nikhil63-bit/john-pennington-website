@@ -11,5 +11,6 @@ A plain HTML, CSS and JavaScript site. There is nothing to install. When Vercel 
 - `img/`, `media/`, `schedules/`: photos, audio, video and past schedules
 - `api/inquiry.mjs`: emails the contact form to John through Resend. The address and key are settings in Vercel. Never put them in these files, because this repository is public.
 - `vercel.json`: sends the old site's page addresses to the matching new sections. It also keeps search engines away from the temporary vercel.app address until the real domain is connected.
+- `wrangler.jsonc`, `cloudflare/`: let the same site run on Cloudflare. Its publishing step reads `vercel.json`, so redirects and headers are still edited only there. Vercel doesn't use these files.
 
 To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000. The form only sends on the live site.
